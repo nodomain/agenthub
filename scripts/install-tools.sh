@@ -2,6 +2,7 @@
 set -euo pipefail
 
 root=$(cd -- "$(dirname -- "$0")/.." && pwd)
+# shellcheck source=versions.env
 source "$root/versions.env"
 install_dir=${AGENTHUB_INSTALL_DIR:-/opt/agenthub}
 scratch=$(mktemp -d)
