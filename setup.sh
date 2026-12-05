@@ -18,6 +18,8 @@ esac
 
 install -d -m 0700 "$secret_dir"
 if [[ ! -s "$secret_dir/openrouter-key" ]]; then
+  echo 'Agenthub sends model requests through your OpenRouter account. Paid requests are billed to that account.' >&2
+  echo 'Create your private API key at https://openrouter.ai/keys' >&2
   read -r -s -p 'OpenRouter API key: ' key
   echo
   [[ -n "$key" ]] || { echo 'An OpenRouter key is required.' >&2; exit 1; }

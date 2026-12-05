@@ -1,6 +1,14 @@
 # Agenthub
 
-Self-host OpenChamber and OpenCode V2 with OpenRouter model routing. The starter runs on Docker Compose or a native Debian 13 LXC on Proxmox. It binds to loopback and requires a UI password. You bring your own [OpenRouter key](https://openrouter.ai/keys).
+Agenthub lets you run an AI assistant on your own Docker or Proxmox host. It uses OpenChamber and OpenCode V2. The web interface listens on loopback and requires a password.
+
+## Why do I need OpenRouter?
+
+The hub runs on your machine; the AI models it uses run on providers’ servers. OpenRouter connects your hub to those providers through one account. Leave the model picker on **Auto** and Agenthub chooses a model for each task.
+
+- **What leaves my machine?** The prompt and any context included in a model request, such as file contents or command output, go through OpenRouter to the provider serving that request.
+- **What does it cost?** Paid model requests are billed to your OpenRouter account. The cost depends on the model and how much it reads and generates. You can [review model prices](https://openrouter.ai/models) before you start.
+- **How do I connect my account?** Sign in to OpenRouter and [create an API key](https://openrouter.ai/keys). This key lets Agenthub make requests on your account. Keep it private and enter it when the installer asks. You’ll use a separate password to sign in to Agenthub.
 
 ## Start
 
