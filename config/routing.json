@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "enabled": true,
+  "minConfidence": 0.6,
+  "preserveCache": true,
+  "safetyNet": { "enabled": true, "threshold": 0.6 },
+  "fallback": {
+    "model": { "providerID": "openrouter", "modelID": "anthropic/claude-haiku-5.5" },
+    "variant": "low"
+  },
+  "categories": {
+    "trivial": { "builtin": true, "model": { "providerID": "openrouter", "modelID": "deepseek/deepseek-v4.1-flash" } },
+    "research": { "builtin": true, "model": { "providerID": "openrouter", "modelID": "openai/gpt-6.2-sol" }, "variant": "low" },
+    "implement": { "builtin": true, "model": { "providerID": "openrouter", "modelID": "openai/gpt-6.2-sol" }, "variant": "medium" },
+    "hard": { "builtin": true, "model": { "providerID": "openrouter", "modelID": "openai/gpt-6.2-sol" }, "variant": "high" }
+  }
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=Agent Hub (OpenChamber and OpenCode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agenthub
+Group=agenthub
+StateDirectory=agenthub
+StateDirectoryMode=0700
+Environment=HOME=/var/lib/agenthub
+LoadCredential=openrouter-key:/etc/agenthub/openrouter-key
+LoadCredential=ui-password:/etc/agenthub/ui-password
+ExecStart=/opt/agenthub/start.sh
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
