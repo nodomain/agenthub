@@ -1,8 +1,22 @@
-# Agent Hub Starter
+# AGENTS.md
 
-- `setup.sh docker` runs Docker Compose; `setup.sh pve` provisions a Debian 13 guest using systemd. Run the native setup inside the guest, never on the Proxmox host.
-- Keep both deployment paths using `scripts/start.sh`, `config/routing.json`, and `versions.env`. New installs get the checked-in routing defaults; existing settings and credentials must survive re-runs.
-- Model cost per completed task matters more than token price alone. Check model availability, tool support, and effort variants before changing defaults.
-- Keep personal hostnames, addresses, credentials, and external integrations out of the repository. Run OpenChamber without root privileges. Keep the published UI on loopback and password-protected.
-- Do not restart the hub from a session hosted by that hub. Schedule restarts from the host shell when sessions are idle.
-- Before pushing, check shell syntax, JSON, and a clean startup and repeat run where the runtime is available. Use feature branches and PRs with auto-merge when supported.
+Guidance for AI agents and humans working on this repository.
+
+## Layout
+
+- `setup.sh docker | sudo ./setup.sh pve`: one entry point per deployment path.
+- `scripts/install-tools.sh`: pins and installs Node, OpenCode V2 and OpenChamber from `versions.env`.
+- `scripts/start.sh`: runs OpenChamber as an unprivileged user; seeds routing only when missing.
+- `config/routing.json`: model routing defaults. `config/agenthub.service`: systemd unit for native installs.
+- `.github/`: CI, Dependabot and the auto-merge workflow.
+
+## Rules
+
+- Keep both deployment paths on `scripts/start.sh`, `config/routing.json` and `versions.env`. Re-running setup must keep existing settings and credentials.
+- Choose models by cost per completed task, not token price. Check availability, tool support and effort variants before changing defaults.
+- Never commit personal hostnames, tailnet names, IP addresses, credentials or external integrations.
+- Run OpenChamber without root. Keep the UI on loopback and password-protected. Publish only through Tailscale Serve, never Funnel.
+- Do not restart the hub from a session that the hub hosts. Restart from an external shell when no session is running.
+- Before pushing: `shellcheck -x setup.sh scripts/*.sh`, the JSON checks in CI, and a clean start with a repeated run where the runtime is available.
+- Work on a feature branch, open a pull request and squash-merge it once CI passes. Enable auto-merge only when the repository allows it.
+- Dependabot patch and minor updates merge automatically after CI. Review major updates by hand.
